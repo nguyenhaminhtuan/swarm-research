@@ -1,0 +1,29 @@
+#cloud-config
+package_update: true
+package_upgrade: false
+packages:
+  - net-tools
+  - apt-transport-https
+  - ca-certificates
+  - gnupg
+  - curl
+
+groups:
+  - docker
+
+users:
+  - default
+  # - name: tuan
+  #   shell: /bin/bash
+  #   lock_passwd: false
+  #   ssh-authorized-keys:
+  #     - ssh-ed25519
+  #   groups:
+  #     - sudo
+  #     - docker
+  #   sudo:
+  #     - ALL=(ALL) NOPASSWD:ALL
+
+runcmd:
+  # Install Docker
+  - curl -fsSL https://get.docker.com | CHANNEL=stable sh -

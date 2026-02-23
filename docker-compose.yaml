@@ -1,0 +1,8 @@
+services:
+  api:
+    image: traefik/whoami
+    ports:
+      - 3000:80
+    deploy:
+      mode: replicated
+      replicas: 3

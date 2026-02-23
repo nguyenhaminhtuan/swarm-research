@@ -1,0 +1,27 @@
+#cloud-config
+package_update: true
+package_upgrade: false
+
+packages:
+  - apt-transport-https
+  - ca-certificates
+  - gnupg
+  - curl
+
+# users:
+#   - default
+#   - name: admin
+#     shell: /bin/bash
+#     lock_passwd: false
+#     ssh-authorized-keys:
+#       - ssh-ed25519
+#     groups:
+#       - sudo
+#     sudo:
+#       - ALL=(ALL) NOPASSWD:ALL
+
+runcmd:
+  # Install Docker
+  - curl -fsSL https://get.docker.com -o get-docker.sh
+  - CHANNEL=stable sudo sh get-docker.sh
+  - rm get-docker.sh
